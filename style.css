@@ -244,3 +244,71 @@ button {
 .btn-color-green-arrow.hidden {
     display: none;
 }
+
+.tooltip {
+    position: relative;
+}
+
+.tooltiptext-wrapper {
+    border: 2px solid #add9ed;
+    border-radius: 6px;
+    visibility: hidden;
+    width: 400px;
+    color: #4d9fbf;
+    position: absolute;
+    z-index: 9;
+    opacity: 0;
+    transition: opacity 0.3s ease-out 0s; 
+}
+
+.tooltip:hover .tooltiptext-wrapper {
+    visibility: visible;
+    opacity: 1;
+}
+
+.tooltiptext {
+    border: 1px solid #add9ed;
+    border-radius: 5px;
+    margin: 1px;
+    background: rgba(229, 246, 254, 0.96);
+    padding: 10px;
+}
+
+.tooltiptext dt,.tooltiptext dd {
+    font-family: verdana;
+    font-size: 14px;
+    line-height: 18px;
+}
+
+.tooltiptext dt {
+    margin: 0 0 10px;
+}
+
+.tooltiptext dl {
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+}
+
+.tooltiptext dd {
+    margin: 0;
+    padding: 0 0 0 10px;
+    position: relative;
+}
+
+.tooltiptext dd:before {
+    position: absolute;
+    left: 0;
+    top: 0;
+    content: '-';
+    display: inline-flex;
+}
+
+.tooltiptext dd.highlight {
+    color: #cc1818;
+}
+
+.tooltiptext dd.highlight:before {
+    content: '*';
+}
+
