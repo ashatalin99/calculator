@@ -1,0 +1,538 @@
+<html>
+    <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+        <style>
+            html * {
+                box-sizing: border-box;
+            }
+
+            body {
+                background-color: #ffffff;
+                font-family: 'Montserrat', sans-serif;
+                font-size: 16px;
+                line-height: 1.75;
+                color: #4a4a4a;
+                padding: 0 0 0 0;
+                margin: 0 0 0 0;
+            }
+
+            button {
+                border: none;
+                outline:none;
+            }
+
+            .main {
+                display: flex;
+                margin: 0 auto;
+                max-width: 1000px;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .tab-container {
+                width: 530px;
+                margin: 5rem -10px;
+            }
+
+            .result {
+                width: 200px;
+                margin-left: 100px;
+            }
+
+            .tab-header {
+                display: flex;
+                margin: 0 -5px;
+            }
+
+            .tab-header-link {
+                background: #d1dfea;
+                color: #4a4a4a;
+                font-family: Montserrat, sans-serif;
+                font-size: 18px;
+                font-weight: 500;
+                font-style: normal;
+                letter-spacing: normal;
+                line-height: 28px;
+                padding: 10px 0;
+                flex: 1;
+                margin: 0 5px;
+                border-radius: 6px 6px 0 0;
+                cursor: pointer;
+            }
+
+            .tab-header-link.active {
+                background: #fff;
+                box-shadow: 0 5px 30px rgba(215, 218, 221, 0.44);
+            }
+
+            .tab-content {
+                display: none;
+                background: #fff;
+                box-shadow: 0 5px 30px rgba(215, 218, 221, 0.44);
+                min-height: 100px;
+                padding: 30px;
+                position: relative;
+                z-index: 9;
+            }
+
+            .tab-content p {
+                color: #4a4a4a;
+                font-weight: 400;
+            }
+
+            .tab-content.active {
+                display: block;
+            }
+
+            .quote-condition-data {
+                display: none;
+            }
+
+            .quote-condition-data label {
+                display: block;
+                position: relative;
+                font-family: Montserrat, sans-serif;
+                font-size: 16px;
+                line-height: 1.5;
+                font-weight: 400;
+                padding-left: 25px;
+                margin-bottom: 10px;
+                cursor: pointer;
+                -webkit-user-select: none;
+                -moz-user-select: none;
+                -ms-user-select: none;
+                user-select: none;
+            }
+
+            .quote-condition-data span {
+                position: absolute;
+                top: 2px;
+                left: 0;
+                width: 18px;
+                height: 18px;
+                border: 1px solid #9dafbd;
+                background: #fff;
+            }
+
+            .quote-condition-data input {
+                position: absolute;
+                opacity: 0;
+                cursor: pointer;
+                height: 0;
+                width: 0;
+                color: #435365;
+            }
+
+            .quote-condition-data input:hover ~ span {
+                background: #ccc;
+            }
+
+            .quote-condition-data input:checked:hover ~ span {
+                background: #fff;
+            }
+
+            .quote-condition-data span:after {
+                display: none;
+                position: absolute;
+                content: '';
+                left: 5px;
+                top: 2px;
+                width: 4px;
+                height: 7px;
+                border: solid #3cc9b3;
+                border-width: 0 2px 2px 0;
+                -webkit-transform: rotate(45deg);
+                -ms-transform: rotate(45deg);
+                transform: rotate(45deg);
+            }
+
+            .quote-condition-data input:checked ~ span:after {
+                display: block;
+            }
+
+            .quote-condition-data h3 {
+                margin-top: 40px;
+            }
+
+            .quote-condition-choices {
+                margin-top: 50px;
+            }
+
+            .quote-condition-choices label {
+                display: block;
+                font-family: Montserrat, sans-serif;
+                font-size: 16px;
+                font-weight: 400;
+                position: relative;
+                padding-left: 25px;
+                margin: 15px 0;
+                cursor: pointer;
+                -webkit-user-select: none;
+                -moz-user-select: none;
+                -ms-user-select: none;
+                user-select: none;
+                font-style: normal;
+                line-height: 20px;
+            }
+
+            .quote-condition-choices input {
+                position: absolute;
+                opacity: 0;
+                cursor: pointer;
+                top: 0;
+                left: 0;
+                height: 100%;
+                width: 100%;
+                color: #435365;
+                z-index: 2;
+                margin: 0;
+            }
+
+            .quote-condition-choices span {
+                position: absolute;
+                top: 1px;
+                left: 0;
+                height: 18px;
+                width: 18px;
+                border-radius: 50%;
+                border: 1px solid #9dafbd;
+                background: #fff;
+                z-index: 1;
+            }
+
+            .quote-condition-choices label:hover span {
+                background: #ccc;
+            }
+
+            .quote-condition-choices span:after {
+                content: "";
+                position: absolute;
+                top: 4px;
+                left: 4px;
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background-color: #fff;
+            }
+
+            .quote-condition-choices input:checked ~ span:after {
+                display: block;
+                background: #3cc9b3;
+            }
+
+            .btn-color-green-arrow {
+                position: relative;
+                font-family: Montserrat, sans-serif;
+                font-style: normal;
+                font-weight: normal;
+                font-size: 16px;
+                line-height: 28px;
+                padding: 11px 17px 11px 17px;
+                text-align: center;
+                border-radius: 5px;
+                background-color: #3cc9b3;
+                color: #ffffff;
+                transition: all 0.3s;
+                display: inline-flex;
+                border: none;
+                cursor: pointer;
+                -webkit-appearance: none;
+                outline: none;
+            }
+
+            .btn-color-green-arrow:hover {
+                opacity: 1;
+                box-shadow: 0 5px 15px rgba(60, 201, 179, 0.4);
+            }
+
+            .btn-color-green-arrow.hidden {
+                display: none;
+            }
+        </style>
+        <script>
+            function setPrice(price) {
+                const priceToDispaly = document.querySelector('[data-id=priceToDispaly]').textContent = price;
+                const devicePrice = document.getElementById('device_price').value = price;
+            }
+
+            function toggleConditionDataSelectors(evt) {
+                if (evt.currentTarget.dataset.id === 'has_defects') {
+                    document.querySelector('[data-id=quote-condition-data]').style.display = "block";
+                } else {
+                    document.querySelector('[data-id=quote-condition-data]').style.display = "none";
+                }
+            }
+            
+            function openTab(evt, tabName) {
+                let i, tabContent, tabLinks;
+                tabContent = document.getElementsByClassName("tab-content");
+                for (i = 0; i < tabContent.length; i++) {
+                tabContent[i].style.display = "none";
+                }
+                tabLinks = document.getElementsByClassName("tab-header-link");
+                for (i = 0; i < tabLinks.length; i++) {
+                tabLinks[i].className = tabLinks[i].className.replace(" active", "");
+                }
+                document.getElementById(tabName).style.display = "block";
+                evt.currentTarget.className += " active";
+
+                if (tabName === 'newSealed') {
+                    document.querySelector('[data-id=has_defects]').style.display = "none";
+                } else {
+                    document.querySelector('[data-id=has_defects]').style.display = "block";
+                }
+                setPrice(evt.currentTarget.dataset.price);
+            }
+            
+            function calculatePrice(price) {
+                let priceRange = [];
+                let priceObj = {
+                    initPrice: price,
+                    items: []
+                };
+                const button = document.querySelector('[data-id=calculatePrice]');
+                const priceSelectors = document.querySelectorAll('#FormDeviceCondition input[type=checkbox]');
+                
+                const subtract = function(value, percent) {
+                    return value - (value * percent);
+                }
+
+                const removeValueFromArray = function(value) {
+                    const index = priceRange.indexOf(value); 
+                    if (index !== -1) { 
+                        priceRange.splice(index, 1); 
+                    }
+                }
+
+                const addValueOnce = function(value) {
+                    if (!priceRange.includes(value)) {
+                        priceRange.push(value);
+                    }
+                    
+                }
+
+                const updatePriceObj = function(array, newObj) {
+                    var existingObj = array.find(obj => obj.id === newObj.id);
+                    if (!existingObj) {
+                        array.push(newObj);
+                    }
+                }
+
+                const removeObjectById = function(array, idToRemove) {
+                    const updated = array.filter(obj => obj.id !== idToRemove);
+                    console.log(updated);
+                    return updated;
+                }
+
+                for( const selector of priceSelectors) {
+                    const percentValue = parseInt(selector.value);
+                    const decimalPercent = percentValue / 100;
+                 
+                    selector.addEventListener('change', (evt) => {
+                      
+                        if (evt.target.checked) {
+                            button.classList.remove('hidden');
+                            const val = Math.round(subtract(price, decimalPercent)).toFixed();
+                            price = val;
+                            //addValueOnce(price);
+                            //evt.target.setAttribute('data-temp-price', price);
+                            const updatedPriceData = {
+                                id: evt.target.id,
+                                tempPrice: price,
+                                percent: evt.target.value
+                            }
+                            updatePriceObj(priceObj.items, updatedPriceData);
+                            console.log(priceObj);
+                        } else if (!evt.target.checked) {
+                            priceObj.items = removeObjectById(priceObj.items, evt.target.id);
+                            console.log(priceObj);
+                        }
+                        
+                        
+                        // else if (!evt.target.checked && priceRange.includes(evt.target.dataset.tempPrice)) {
+                        //     //removeValueFromArray(evt.target.dataset.tempPrice);
+                        //     //console.log('unchecked');
+                        // }
+                        //console.log(evt.target.dataset.tempPrice);
+                        //console.log(priceRange.includes(price));
+                            
+                        //console.log(priceRange);
+                        //console.log(priceObj);
+                    })
+                    
+                }
+                console.log(priceObj);
+            }
+
+            document.addEventListener('DOMContentLoaded', (evt) => {
+                const initPrice = parseInt(document.querySelector('.tab-header-link.active').dataset.price);
+                const devicePrice = document.getElementById('device_price').value = initPrice;
+                calculatePrice(initPrice);
+            });
+            
+            // function calculatePrice(evt) {
+                
+            //     const percentValue = parseInt(evt.currentTarget.querySelector('input').value);
+            //     const decimalPercent = percentValue / 100;
+ 
+            //     const subtract = function(value) {
+            //         return value - (value * decimalPercent);
+            //     }
+
+            //     // const add = function(value, prevValue) {
+            //     //     return parseInt(value) + parseInt(prevValue); //(prevValue * decimalPercent);
+            //     // }
+                
+            //     if (evt.currentTarget.querySelector('input').checked) {
+            //         //prev = initValue;
+            //         const val = Math.round(subtract(initValue)).toFixed();
+            //         initValue = val;
+            //         //evt.currentTarget.querySelector('input').disabled = true;
+            //         document.querySelector('[data-id=priceToDispaly]').textContent = val;
+            //         //console.log('prev ' + prev);
+            //         //console.log('initValue ' + initValue);
+            //     } 
+            //     else {
+            //         //prev = initValue;
+            //         // var val = Math.round(add(initValue, prev)).toFixed();
+              
+            //         // //initValue = val;
+            //         // document.querySelector('[data-id=priceToDispaly]').textContent = val;
+            //         // console.log('prev ' + prev);
+            //         // console.log('init ' + initValue);
+            //         // console.log('val ' + initValue);
+            //     }
+            // }
+                       
+        </script>
+    </head>
+    <body>
+        <div class="main">
+            <div class="tab-container">
+                <div class="tab-header">
+                    <!--
+                        Add data from DB to data-price attribute
+                    /-->
+                    <button class="tab-header-link" onclick="openTab(event, 'poor')" data-price="173">Poor</button>
+                    <button class="tab-header-link" onclick="openTab(event, 'fair')" data-price="196">Fair</button>
+                    <button class="tab-header-link active" onclick="openTab(event, 'flawless')" data-price="230">Flawless</button>
+                    <button class="tab-header-link" onclick="openTab(event, 'newSealed')" data-price="230">New Sealed</button>
+                </div>
+              
+                <div id="poor" class="tab-content">
+                    <p>Heavy signs of previous usage such as heavy marks and deep noticeable or visible scratches.</p>
+                </div>
+                
+                <div id="fair" class="tab-content">
+                    <p>Light noticeable or visible signs of previous usage. Light marks or scratches.</p>
+                </div>
+                
+                <div id="flawless" class="tab-content active">
+                    <p>Like New, no visible signs of previous usage.</p>
+                </div>
+    
+                <div id="newSealed" class="tab-content">
+                    <p>A brand-new, unused, unopened, undamaged item in its original packaging.</p>
+                </div>
+                <div class="quote-condition-choices">
+                    <label for="has_defects" data-id="has_defects" onchange="toggleConditionDataSelectors(event)">
+                        My Laptop Defective/Broken or Missing parts
+                        <input type="radio" id="has_defects" name="defect_check" value="1">
+                        <span></span>
+                    </label>
+                    <label for="no_defects" data-id="no_defects" onchange="toggleConditionDataSelectors(event)">
+                        My Laptop Fully Functional                       
+                        <input type="radio" id="no_defects" name="defect_check" value="2">
+                        <span></span>
+                    </label>
+                </div>
+                <div data-id="quote-condition-data" class="quote-condition-data">
+
+                    <h3>Use bellow check-boxes to best describe your laptop:</h3>
+
+                    <div>
+                        <form name="FormDeviceCondition" method="POST" action="/cash-cart/" id="FormDeviceCondition">
+                            <label>
+                                Laptop Motherboard issues/Doesn't power on
+                                <input type="checkbox" name="condition[1]" id="check1" value="60">
+                                <span></span>
+                            </label>
+                            <label >
+                                Defective or broken screen
+                                <input type="checkbox" name="condition[2]" id="check2" value="45">
+                                <span></span>
+                            </label>
+                            <label >
+                                Missing or Defective hard/ssd drive
+                                <input type="checkbox" name="condition[3]" id="check3" value="15">
+                                <span ></span>
+                            </label>
+                            <label >
+                                Missing/Bad/Not Genuine power adapter
+                                <input type="checkbox" name="condition[5]" id="check5" value="15">
+                                <span></span>
+                            </label>
+                            <label >
+                                Missing/Bad/Not Genuine battery
+                                <input type="checkbox" name="condition[6]" id="check6" value="15">
+                                <span></span>
+                            </label>
+                            <label >
+                                Defective Keyboard/Touchpad
+                                <input type="checkbox" name="condition[7]" id="check7" value="20">
+                                <span></span>
+                            </label>
+                            <label >
+                                Bad or Missing CPU Processor
+                                <input type="checkbox" name="condition[11]" id="check11" value="30">
+                                <span></span>
+                            </label>
+                            <label >
+                                RAM Memory is Missing or Broken
+                                <input type="checkbox" name="condition[13]" id="check13" value="15">
+                                <span></span>
+                            </label>
+                            <label >
+                                Device Housing missing parts or pieces
+                                <input type="checkbox" name="condition[16]" id="check16" value="30">
+                                <span></span>
+                            </label>
+                            <label >
+                                Video\Graphics Card missing or having Issues
+                                <input type="checkbox" name="condition[20]" id="check20" value="45">
+                                <span></span>
+                            </label>
+                            <label >
+                                Missing or Defective CD/DVD/Blu-Ray Drive
+                                <input type="checkbox" name="condition[4]" id="check4" value="15">
+                                <span></span>
+                            </label>
+                            <label >
+                                Overheating issues
+                                <input type="checkbox" name="condition[9]" id="check9" value="30">
+                                <span></span>
+                            </label>
+                            <label >
+                                Locked BIOS or lost admin password
+                                <input type="checkbox" name="condition[12]" id="check12" value="70">
+                                <span></span>
+                            </label>                            
+                            <input type="hidden" name="id" id="id" value="7885">
+                            <input type="hidden" name="model" id="model" value="Dell G15 5510 Intel Core i5 10th Gen">
+                            <input type="hidden" name="gadget_type" id="gadget_type" value="laptop">
+                            <input type="hidden" name="condition[0]" id="gadget_cosmetic_condition" value="Good">
+                            <input type="hidden" name="device_price" id="device_price" value="">
+                            <input type="hidden" name="device_display" id="device_display" value="1">
+                        </form>
+                    </div>
+                    <button class="btn-color-green-arrow hidden" type="button" data-id="calculatePrice" onclick="calculatePrice(">
+                        Calculate
+                    </button>
+                </div>
+            </div>  
+            <div class="result">$<span data-id="priceToDispaly">230</span></div>
+        </div>
+    </body>
+</html>
