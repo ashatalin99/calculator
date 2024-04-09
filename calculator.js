@@ -70,13 +70,10 @@ function calculatePrice(price) {
             const condition = link.dataset.condition;
             const updatedPrice = openTab(evt, condition);
             priceObj.initPrice = updatedPrice;
-            //console.log(updatedPrice);
-            //console.log(Object.values(priceObj.items));
             if (Object.values(priceObj.items).length > 0) {
                 const updatedPercentages = getPercentages(Object.values(priceObj.items));
                 const recalcPrice = recalculatePrice(updatedPercentages, priceObj.initPrice);
                 setPrice(recalcPrice, '');
-                //console.log()
             }
         })
     }
@@ -137,7 +134,6 @@ function calculatePrice(price) {
                 const updatedPercentages = getPercentages(Object.values(priceObj.items));
                 const updatedPrice = recalculatePrice(updatedPercentages, priceObj.initPrice);
                 setPrice(updatedPrice, '');
-                // priceToDispaly.textContent = updatedPrice;
             }
         })
         
@@ -161,13 +157,7 @@ document.addEventListener('DOMContentLoaded', (evt) => {
     const initPrice = parseInt(activeTab.dataset.price);
     const condition = activeTab.dataset.condition;
     setPrice(initPrice, condition); 
-    // document.querySelector('[data-id=priceToDispaly]').textContent = initPrice;
-    // document.getElementById('device_price').value = initPrice;
-    // document.getElementById('gadget_cosmetic_condition').value = activeTab.dataset.condition;
-    
-    
     setTooltipPosition();
-    //toggleConditionDataSelectors(initPrice, condition);
     toggleConditionDataSelectors(initPrice, condition);
     calculatePrice(initPrice);
 });
