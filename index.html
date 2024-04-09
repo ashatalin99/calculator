@@ -268,13 +268,17 @@
             function openTab(evt, tabName) {
                 let i, tabContent, tabLinks;
                 tabContent = document.getElementsByClassName("tab-content");
+                
                 for (i = 0; i < tabContent.length; i++) {
-                tabContent[i].style.display = "none";
+                    tabContent[i].style.display = "none";
                 }
+                
                 tabLinks = document.getElementsByClassName("tab-header-link");
+
                 for (i = 0; i < tabLinks.length; i++) {
-                tabLinks[i].className = tabLinks[i].className.replace(" active", "");
+                    tabLinks[i].className = tabLinks[i].className.replace(" active", "");
                 }
+    
                 document.getElementById(tabName).style.display = "block";
                 evt.currentTarget.className += " active";
 
@@ -283,37 +287,36 @@
                 } else {
                     document.querySelector('[data-id=has_defects]').style.display = "block";
                 }
+                
                 setPrice(evt.currentTarget.dataset.price);
             }
             
             function calculatePrice(price) {
-                let priceRange = [];
                 let priceObj = {
                     initPrice: price,
                     items: []
                 };
-                const button = document.querySelector('[data-id=calculatePrice]');
+
+                const priceToDispaly = document.querySelector('[data-id=priceToDispaly]');
                 const priceSelectors = document.querySelectorAll('#FormDeviceCondition input[type=checkbox]');
                 
                 const subtract = function(value, percent) {
                     return value - (value * percent);
                 }
 
-                const removeValueFromArray = function(value) {
-                    const index = priceRange.indexOf(value); 
-                    if (index !== -1) { 
-                        priceRange.splice(index, 1); 
-                    }
-                }
-
-                const addValueOnce = function(value) {
-                    if (!priceRange.includes(value)) {
-                        priceRange.push(value);
+                const recalculatePrice = function(percentages, initialValue) {
+                    let result = initialValue;
+    
+                    for (let i = 0; i < percentages.length; i++) {
+                        let decimalPercentage = percentages[i] / 100;
+                        let subtraction = result * decimalPercentage;
+                        result -= subtraction;
                     }
                     
+                    return Math.round(result).toFixed();
                 }
 
-                const updatePriceObj = function(array, newObj) {
+                const updateObjectById = function(array, newObj) {
                     var existingObj = array.find(obj => obj.id === newObj.id);
                     if (!existingObj) {
                         array.push(newObj);
@@ -322,8 +325,15 @@
 
                 const removeObjectById = function(array, idToRemove) {
                     const updated = array.filter(obj => obj.id !== idToRemove);
-                    console.log(updated);
                     return updated;
+                }
+
+                const getPercentages = function(array) {
+                    var newArray = array.map(function(obj) {
+                        return obj.percent; 
+                    });
+
+                    return newArray;
                 }
 
                 for( const selector of priceSelectors) {
@@ -333,37 +343,29 @@
                     selector.addEventListener('change', (evt) => {
                       
                         if (evt.target.checked) {
-                            button.classList.remove('hidden');
                             const val = Math.round(subtract(price, decimalPercent)).toFixed();
                             price = val;
-                            //addValueOnce(price);
-                            //evt.target.setAttribute('data-temp-price', price);
+                           
                             const updatedPriceData = {
                                 id: evt.target.id,
                                 tempPrice: price,
                                 percent: evt.target.value
                             }
-                            updatePriceObj(priceObj.items, updatedPriceData);
-                            console.log(priceObj);
+
+                            updateObjectById(priceObj.items, updatedPriceData);
+                            priceToDispaly.textContent = updatedPriceData.tempPrice;
+                            //console.log(priceObj);
                         } else if (!evt.target.checked) {
                             priceObj.items = removeObjectById(priceObj.items, evt.target.id);
-                            console.log(priceObj);
+                            const updatedPercentages = getPercentages(Object.values(priceObj.items));
+                            const updatedPrice = recalculatePrice(updatedPercentages, priceObj.initPrice);
+                            priceToDispaly.textContent = updatedPrice;
+                            //console.log(updatedPrice);
                         }
-                        
-                        
-                        // else if (!evt.target.checked && priceRange.includes(evt.target.dataset.tempPrice)) {
-                        //     //removeValueFromArray(evt.target.dataset.tempPrice);
-                        //     //console.log('unchecked');
-                        // }
-                        //console.log(evt.target.dataset.tempPrice);
-                        //console.log(priceRange.includes(price));
-                            
-                        //console.log(priceRange);
-                        //console.log(priceObj);
                     })
                     
                 }
-                console.log(priceObj);
+                //console.log(priceObj);
             }
 
             document.addEventListener('DOMContentLoaded', (evt) => {
@@ -371,40 +373,6 @@
                 const devicePrice = document.getElementById('device_price').value = initPrice;
                 calculatePrice(initPrice);
             });
-            
-            // function calculatePrice(evt) {
-                
-            //     const percentValue = parseInt(evt.currentTarget.querySelector('input').value);
-            //     const decimalPercent = percentValue / 100;
- 
-            //     const subtract = function(value) {
-            //         return value - (value * decimalPercent);
-            //     }
-
-            //     // const add = function(value, prevValue) {
-            //     //     return parseInt(value) + parseInt(prevValue); //(prevValue * decimalPercent);
-            //     // }
-                
-            //     if (evt.currentTarget.querySelector('input').checked) {
-            //         //prev = initValue;
-            //         const val = Math.round(subtract(initValue)).toFixed();
-            //         initValue = val;
-            //         //evt.currentTarget.querySelector('input').disabled = true;
-            //         document.querySelector('[data-id=priceToDispaly]').textContent = val;
-            //         //console.log('prev ' + prev);
-            //         //console.log('initValue ' + initValue);
-            //     } 
-            //     else {
-            //         //prev = initValue;
-            //         // var val = Math.round(add(initValue, prev)).toFixed();
-              
-            //         // //initValue = val;
-            //         // document.querySelector('[data-id=priceToDispaly]').textContent = val;
-            //         // console.log('prev ' + prev);
-            //         // console.log('init ' + initValue);
-            //         // console.log('val ' + initValue);
-            //     }
-            // }
                        
         </script>
     </head>
@@ -456,66 +424,79 @@
                         <form name="FormDeviceCondition" method="POST" action="/cash-cart/" id="FormDeviceCondition">
                             <label>
                                 Laptop Motherboard issues/Doesn't power on
+                                <!-- ids must be unique in order for code to work correctly-->
                                 <input type="checkbox" name="condition[1]" id="check1" value="60">
                                 <span></span>
                             </label>
                             <label >
                                 Defective or broken screen
+                                <!-- ids must be unique in order for code to work correctly-->
                                 <input type="checkbox" name="condition[2]" id="check2" value="45">
                                 <span></span>
                             </label>
                             <label >
                                 Missing or Defective hard/ssd drive
+                                <!-- ids must be unique in order for code to work correctly-->
                                 <input type="checkbox" name="condition[3]" id="check3" value="15">
                                 <span ></span>
                             </label>
                             <label >
                                 Missing/Bad/Not Genuine power adapter
+                                <!-- ids must be unique in order for code to work correctly-->
                                 <input type="checkbox" name="condition[5]" id="check5" value="15">
                                 <span></span>
                             </label>
                             <label >
                                 Missing/Bad/Not Genuine battery
+                                <!-- ids must be unique in order for code to work correctly-->
                                 <input type="checkbox" name="condition[6]" id="check6" value="15">
                                 <span></span>
                             </label>
                             <label >
                                 Defective Keyboard/Touchpad
+                                <!-- ids must be unique in order for code to work correctly-->
                                 <input type="checkbox" name="condition[7]" id="check7" value="20">
                                 <span></span>
                             </label>
                             <label >
                                 Bad or Missing CPU Processor
+                                <!-- ids must be unique in order for code to work correctly-->
                                 <input type="checkbox" name="condition[11]" id="check11" value="30">
                                 <span></span>
                             </label>
                             <label >
                                 RAM Memory is Missing or Broken
+                                <!-- ids must be unique in order for code to work correctly-->
                                 <input type="checkbox" name="condition[13]" id="check13" value="15">
                                 <span></span>
                             </label>
                             <label >
                                 Device Housing missing parts or pieces
+                                <!-- ids must be unique in order for code to work correctly-->
                                 <input type="checkbox" name="condition[16]" id="check16" value="30">
                                 <span></span>
                             </label>
                             <label >
                                 Video\Graphics Card missing or having Issues
+                                <!-- ids must be unique in order for code to work correctly-->
                                 <input type="checkbox" name="condition[20]" id="check20" value="45">
                                 <span></span>
                             </label>
                             <label >
                                 Missing or Defective CD/DVD/Blu-Ray Drive
+                                <!-- ids must be unique in order for code to work correctly-->
                                 <input type="checkbox" name="condition[4]" id="check4" value="15">
                                 <span></span>
                             </label>
                             <label >
                                 Overheating issues
+                                <!-- ids must be unique in order for code to work correctly-->
                                 <input type="checkbox" name="condition[9]" id="check9" value="30">
                                 <span></span>
                             </label>
                             <label >
                                 Locked BIOS or lost admin password
+                                <!-- ids must be unique in order for code to work correctly-->
                                 <input type="checkbox" name="condition[12]" id="check12" value="70">
                                 <span></span>
                             </label>                            
@@ -527,9 +508,6 @@
                             <input type="hidden" name="device_display" id="device_display" value="1">
                         </form>
                     </div>
-                    <button class="btn-color-green-arrow hidden" type="button" data-id="calculatePrice" onclick="calculatePrice(">
-                        Calculate
-                    </button>
                 </div>
             </div>  
             <div class="result">$<span data-id="priceToDispaly">230</span></div>
