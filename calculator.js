@@ -152,10 +152,20 @@ function setTooltipPosition() {
     }
 }
 
+function setPriceAttribute(price) {
+    const tabs = document.querySelectorAll('.tab-header-link');
+    for (const tab of tabs) {
+        const percent  = tab.dataset.percent;
+        const decimalPercent = percent / 100;
+        tab.dataset.price = Math.round(price * decimalPercent).toFixed();
+    }
+};
+
 document.addEventListener('DOMContentLoaded', (evt) => {
     const activeTab = document.querySelector('.tab-header-link.active');
     const initPrice = parseInt(activeTab.dataset.price);
     const condition = activeTab.dataset.condition;
+    setPriceAttribute(initPrice)
     setPrice(initPrice, condition); 
     setTooltipPosition();
     toggleConditionDataSelectors(initPrice, condition);
