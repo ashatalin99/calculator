@@ -126,11 +126,24 @@ function calculatePrice(price) {
     }
 }
 
+function setTooltipPosition() {
+    const tooltips = document.querySelectorAll('.tooltip');
+    for (const tooltip of tooltips) {
+        tooltip.addEventListener('mouseover', (evt) => {
+            const tooltipContent = evt.currentTarget.querySelector('.tooltiptext-wrapper');
+            const current = evt.currentTarget;
+            tooltipContent.style.top = evt.pageY + current.scrollTop - current.offsetTop + 'px';
+            tooltipContent.style.left = evt.pageX + current.scrollLeft - current.offsetLeft + 'px';
+        })
+    }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     const activeTab = document.querySelector('.tab-header-link.active');
     const initPrice = parseInt(activeTab.dataset.price);
     document.getElementById('device_price').value = initPrice;
     document.getElementById('gadget_cosmetic_condition').value = activeTab.dataset.condition;
+    setTooltipPosition();
     toggleConditionDataSelectors();
     calculatePrice(initPrice);
 });

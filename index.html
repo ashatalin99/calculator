@@ -51,83 +51,206 @@
 
                     <div>
                         <form name="FormDeviceCondition" method="POST" action="/cash-cart/" id="FormDeviceCondition">
-                            <label>
+                            <label class="tooltip">
                                 Laptop Motherboard issues/Doesn't power on
                                 <!-- ids must be unique in order for code to work correctly-->
                                 <input type="checkbox" name="condition[1]" id="check1" value="60">
                                 <span></span>
+                                <div class="tooltiptext-wrapper">
+                                    <div class="tooltiptext">
+                                        <dl>
+                                            <dt>Select this option if your device has any of the issues below:</dt>
+                                            <dd>Defective Motherboard</dd>
+                                            <dd>BIOS or Admin Password Locked</dd>
+                                            <dd>Will not boot</dd>
+                                            <dd>Liquid Damage</dd>
+                                            <dd>Overheating issues</dd>
+                                            <dd>Defective Charging Port</dd>
+                                        </dl> 
+                                    </div>
+                                </div>
                             </label>
-                            <label >
+                            <label class="tooltip">
                                 Defective or broken screen
                                 <!-- ids must be unique in order for code to work correctly-->
                                 <input type="checkbox" name="condition[2]" id="check2" value="45">
                                 <span></span>
+                                <div class="tooltiptext-wrapper">
+                                    <div class="tooltiptext">
+                                        <dl>
+                                            <dt>Select this option if your device has any of the issues below:</dt>
+                                            <dd>There is no image when device is on</dd>
+                                            <dd>Image is dark and hardly visible</dd>
+                                            <dd>There are some visible lines across the image on the screen/display</dd>
+                                            <dd>The screen/display cracked or broken</dd>
+                                            <dd>There are visible scratches on the screen/display</dd>
+                                        </dl> 
+                                    </div>
+                                </div>
                             </label>
-                            <label >
+                            <label class="tooltip">
                                 Missing or Defective hard/ssd drive
                                 <!-- ids must be unique in order for code to work correctly-->
                                 <input type="checkbox" name="condition[3]" id="check3" value="15">
-                                <span ></span>
+                                <span></span>
+                                <div class="tooltiptext-wrapper">
+                                    <div class="tooltiptext">
+                                        <dl>
+                                            <dt>Select this option if your device has any of the issues below:</dt>
+                                            <dd>Your devices HDD makes clicking or/and grinding noises</dd>
+                                            <dd>Your device can not boot to OS</dd>
+                                        </dl> 
+                                    </div>
+                                </div>
                             </label>
-                            <label >
+                            <label class="tooltip">
                                 Missing/Bad/Not Genuine power adapter
                                 <!-- ids must be unique in order for code to work correctly-->
                                 <input type="checkbox" name="condition[5]" id="check5" value="15">
                                 <span></span>
+                                <div class="tooltiptext-wrapper">
+                                    <div class="tooltiptext">
+                                        <dl>
+                                            <dt>Select this option if your device has any of the issues below:</dt>
+                                            <dd>Power Adapter Charger is defective or missing</dd>
+                                            <dd>Power Adapter Charger has broken, cut, cracked wires</dd>
+                                            <dd>Power Adapter Charger is not a genuine part that came from the factory</dd>
+                                        </dl> 
+                                    </div>
+                                </div>
                             </label>
-                            <label >
+                            <label class="tooltip">
                                 Missing/Bad/Not Genuine battery
                                 <!-- ids must be unique in order for code to work correctly-->
                                 <input type="checkbox" name="condition[6]" id="check6" value="15">
                                 <span></span>
+                                <div class="tooltiptext-wrapper">
+                                    <div class="tooltiptext">
+                                        <dl>
+                                            <dt>Select this option if your device has any of the issues below:</dt>
+                                            <dd>The battery is lasts 20 minutes or less</dd>
+                                            <dd>The battery is missing</dd>
+                                            <dd>The Battery is not genuine part</dd>
+                                            <dd>The Battery has cracks or missing pieces</dd>
+                                        </dl> 
+                                    </div>
+                                </div>
                             </label>
-                            <label >
+                            <label class="tooltip">
                                 Defective Keyboard/Touchpad
                                 <!-- ids must be unique in order for code to work correctly-->
                                 <input type="checkbox" name="condition[7]" id="check7" value="20">
                                 <span></span>
+                                <div class="tooltiptext-wrapper">
+                                    <div class="tooltiptext">
+                                        <dl>
+                                            <dt>Select this option if your device has any of the issues below:</dt>
+                                            <dd>Keyboard missing keys</dd>
+                                            <dd>Keyboard has non responsive keys</dd>
+                                            <dd>Touchad is defective Non responsive</dd>
+                                        </dl> 
+                                    </div>
+                                </div>
                             </label>
-                            <label >
+                            <label class="tooltip">
                                 Bad or Missing CPU Processor
                                 <!-- ids must be unique in order for code to work correctly-->
                                 <input type="checkbox" name="condition[11]" id="check11" value="30">
                                 <span></span>
+                                <div class="tooltiptext-wrapper">
+                                    <div class="tooltiptext">
+                                        <dl>
+                                            <dt>Select this option if your device has any of the issues below:</dt>
+                                            <dd>CPU Processor is Defective or Missing</dd>
+                                        </dl> 
+                                    </div>
+                                </div>  
                             </label>
-                            <label >
+                            <label class="tooltip">
                                 RAM Memory is Missing or Broken
                                 <!-- ids must be unique in order for code to work correctly-->
                                 <input type="checkbox" name="condition[13]" id="check13" value="15">
                                 <span></span>
+                                <div class="tooltiptext-wrapper">
+                                    <div class="tooltiptext">
+                                        <dl>
+                                            <dt>Select this option if your device has any of the issues below:</dt>
+                                            <dd>RAM Memory is Defective or Missing</dd>
+                                        </dl> 
+                                    </div>
+                                </div>
                             </label>
-                            <label >
+                            <label class="tooltip">
                                 Device Housing missing parts or pieces
                                 <!-- ids must be unique in order for code to work correctly-->
                                 <input type="checkbox" name="condition[16]" id="check16" value="30">
                                 <span></span>
+                                <div class="tooltiptext-wrapper">
+                                    <div class="tooltiptext">
+                                        <dl>
+                                            <dt>Select this option if your device has any of the issues below:</dt>
+                                            <dd>Device Housing missing parts or pieces</dd>
+                                            <dd>Device Housing has cracks</dd>
+                                        </dl> 
+                                    </div>
+                                </div>
                             </label>
-                            <label >
+                            <label class="tooltip">
                                 Video\Graphics Card missing or having Issues
                                 <!-- ids must be unique in order for code to work correctly-->
                                 <input type="checkbox" name="condition[20]" id="check20" value="45">
                                 <span></span>
+                                <div class="tooltiptext-wrapper">
+                                    <div class="tooltiptext">
+                                        <dl>
+                                            <dt>Select this option if your device has any of the issues below:</dt>
+                                            <dd>VideoGraphics Card is defective or missing</dd>
+                                        </dl> 
+                                    </div>
+                                </div>
                             </label>
-                            <label >
+                            <label class="tooltip">
                                 Missing or Defective CD/DVD/Blu-Ray Drive
                                 <!-- ids must be unique in order for code to work correctly-->
                                 <input type="checkbox" name="condition[4]" id="check4" value="15">
                                 <span></span>
+                                <div class="tooltiptext-wrapper">
+                                    <div class="tooltiptext">
+                                        <dl>
+                                            <dt>Select this option if your device has any of the issues below:</dt>
+                                            <dd>Optical Drive is defective or missing</dd>
+                                            <dd class="highlight">Do not check this box if your device (laptop, notebook etc) comes without optical drive by default</dd>
+                                        </dl> 
+                                    </div>
+                                </div>
                             </label>
-                            <label >
+                            <label class="tooltip">
                                 Overheating issues
                                 <!-- ids must be unique in order for code to work correctly-->
                                 <input type="checkbox" name="condition[9]" id="check9" value="30">
                                 <span></span>
+                                <div class="tooltiptext-wrapper">
+                                    <div class="tooltiptext">
+                                        <dl>
+                                            <dt>Select this option if your device has any of the issues below:</dt>
+                                            <dd>Overheating issues</dd>
+                                        </dl> 
+                                    </div>
+                                </div>
                             </label>
-                            <label >
+                            <label class="tooltip">
                                 Locked BIOS or lost admin password
                                 <!-- ids must be unique in order for code to work correctly-->
                                 <input type="checkbox" name="condition[12]" id="check12" value="70">
                                 <span></span>
+                                <div class="tooltiptext-wrapper">
+                                    <div class="tooltiptext">
+                                        <dl>
+                                            <dt>Select this option if your device has any of the issues below:</dt>
+                                            <dd>Locked BIOS or lost admin password</dd>
+                                        </dl> 
+                                    </div>
+                                </div>
                             </label>                            
                             <input type="hidden" name="id" id="id" value="7885">
                             <input type="hidden" name="model" id="model" value="Dell G15 5510 Intel Core i5 10th Gen">
