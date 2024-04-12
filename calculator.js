@@ -1,88 +1,127 @@
-function setPrice(price, condition = '') {
+function updatePrice() {
+    
+    const obj = {
+        initPrice: Number,
+        price: Number,
+        condition: '',
+        _percentNumbers: [],
+
+        set setInitPrice(setInitPrice) {
+            this.initPrice = parseInt(setInitPrice);
+        },
+
+        set setPrice(stNewPrice) {
+            this.price = parseInt(stNewPrice);
+        },
+
+        set setCondition(setNewCondition) {
+            this.condition = setNewCondition;
+        },
+
+        set setPushToPercentNumbers(newPercentNumbers) {
+            if ((Array.isArray(newPercentNumbers)) && (!this._percentNumbers.some(obj => obj.id === newPercentNumbers.id))) {
+                this._percentNumbers.push(...newPercentNumbers);
+                //console.log('New objects added to array:', this._percentNumbers);
+            } 
+            // else {
+            //     console.error('Please provide an array');
+            // }
+        },
+
+        set setPopFromPercentNumbers(idToRemove) {
+            const index = this._percentNumbers.findIndex(obj => obj.id === idToRemove);
+            if (index !== -1) {
+                this._percentNumbers.splice(index, 1);
+                //console.log('Array after removing object with ID', idToRemove + ':', this._percentNumbers);
+            } else {
+                //console.log('Object with ID', idToRemove, 'not found in the array');
+            }
+        },
+
+        set setPercentNumbersToNull(emptyArray) {
+            this._percentNumbers = emptyArray;//.splice(0, this._percentNumbers.length);
+            //console.log('Array has been emptied :', this._percentNumbers);
+        },
+
+        get getPercentNumbers() {
+            return this._percentNumbers;
+        },
+
+        get getPriceObj() {
+            return {
+                initPrice: parseInt(this.initPrice),
+                price: parseInt(this.price),
+                condition: this.condition,
+                percentNumbers: this.getPercentNumbers,
+            }
+        },
+    }
+
+    //console.log(obj);
+    return obj;
+}
+
+function updateUIElements(price, condition) {
     document.querySelector('[data-id=priceToDispaly]').textContent = price;
     document.getElementById('device_price').value = price;
     document.getElementById('gadget_cosmetic_condition').value = condition;
-    return parseInt(price);
 }
 
-function toggleConditionDataSelectors(price, condition) {
+function setPriceAttributes(price) {
+    const tabs = document.querySelectorAll('.tab-header-link:not(.active)');
+    for (const tab of tabs) {
+        const percent  = tab.dataset.percent;
+        const decimalPercent = percent / 100;
+        tab.dataset.price = Math.round(price * decimalPercent).toFixed();
+    }
+};
+
+function checkDefectConditions(data) {
     const conditionSelectors = document.querySelectorAll('.quote-condition-choices input');
+    const defectsList = document.querySelector('[data-id=quote-condition-data]');
+    
     for (const selector of conditionSelectors) {
         selector.addEventListener('change', (evt) => {
-            console.log(evt.target.id);
-            document.querySelector('[data-id=quote-condition-data]').style.display = "none";
+            
             if (evt.target.id === 'has_defects') {
-                document.querySelector('[data-id=quote-condition-data]').style.display = "block";
+                defectsList.style.display = "block";
+                initNewPrice(data);
+            } else {
+                defectsList.style.display = "none";
+                data.setPrice = data.getPriceObj.initPrice;
+                data.setPercentNumbersToNull = [];
+                //console.log(data)
+                resetCheckBoxes();
+                updateUIElements(data.getPriceObj.price, data.getPriceObj.condition);
             } 
-            setPrice(price, condition);
+           
         })
     }
 }
 
-
-function openTab(evt, tabName) {
-    let tabContent, tabLinks;
-    tabContent = document.getElementsByClassName('tab-content');
-    
-    for (const content of tabContent) {
-        content.classList.remove('active'); 
+function resetCheckBoxes() {
+    const checkBoxes = document.querySelectorAll('#FormDeviceCondition input[type=checkbox]');
+    for (const checkBox of checkBoxes) {
+        if (checkBox.checked) {
+            checkBox.checked = false;
+            checkBox.dispatchEvent(new Event('change'));
+        }
     }
-    
-    tabLinks = document.getElementsByClassName('tab-header-link');
-
-    for (const tabLink of tabLinks) {
-        tabLink.className = tabLink.className.replace(' active', '');
-    }
-
-    document.getElementById(tabName).classList.add('active');
-    evt.currentTarget.className += ' active';
-
-    document.querySelector('[data-id=has_defects]').style.display = 'block';
-    
-    if (tabName === 'newSealed') {
-        document.querySelector('[data-id=has_defects]').style.display = 'none';
-        document.querySelector('[data-id=quote-condition-data]').style.display = 'none';
-        document.querySelector('[data-id=no_defects]').checked = true;
-    }
-    
-    const price = evt.currentTarget.dataset.price;
-    const condition = evt.currentTarget.dataset.condition
-    toggleConditionDataSelectors(price, condition);
-
-    return setPrice(price, condition);
-    
 }
 
-function calculatePrice(price) {
-
-    let priceObj = {
-        initPrice: parseInt(price),
-        items: []
-    };
-
-    const tabLinks = document.getElementsByClassName('tab-header-link');
-    const priceToDispaly = document.querySelector('[data-id=priceToDispaly]');
-    const priceSelectors = document.querySelectorAll('#FormDeviceCondition input[type=checkbox]');
-    
-    // Tabs to click
-    for (const link of tabLinks) {
-        link.addEventListener('click', (evt) => {
-            const condition = link.dataset.condition;
-            const updatedPrice = openTab(evt, condition);
-            priceObj.initPrice = updatedPrice;
-            if (Object.values(priceObj.items).length > 0) {
-                const updatedPercentages = getPercentages(Object.values(priceObj.items));
-                const recalcPrice = recalculatePrice(updatedPercentages, priceObj.initPrice);
-                setPrice(recalcPrice, '');
-            }
-        })
-    }
-
+function initNewPrice(data) {
+    const checkBoxes = document.querySelectorAll('#FormDeviceCondition input[type=checkbox]');
     const subtract = function(value, percent) {
         return value - (value * percent);
     }
 
-    // Sequentially subtruct percentages
+    const getPercentages = function(array) {
+        var newArray = array.map(function(obj) {
+            return obj.percent; 
+        });
+        return newArray;
+    }
+
     const recalculatePrice = function(percentages, initialValue) {
         let result = initialValue;
         for (let i = 0; i < percentages.length; i++) {
@@ -93,81 +132,106 @@ function calculatePrice(price) {
         return Math.round(result).toFixed();
     }
 
-    const updateObjectById = function(array, newObj) {
-        var existingObj = array.find(obj => obj.id === newObj.id);
-        if (!existingObj) {
-            array.push(newObj);
-        }
-    }
-
-    const removeObjectById = function(array, idToRemove) {
-        const updated = array.filter(obj => obj.id !== idToRemove);
-        return updated;
-    }
-
-    // Get array of percent numbers in sequence they have been clicked
-    const getPercentages = function(array) {
-        var newArray = array.map(function(obj) {
-            return obj.percent; 
-        });
-        return newArray;
-    }
-
-    for( const selector of priceSelectors) {
-        const percentValue = parseInt(selector.value);
+    for( const checkBox of checkBoxes) {
+        const percentValue = parseInt(checkBox.value);
         const decimalPercent = percentValue / 100;
-     
-        selector.addEventListener('change', (evt) => {
+        
+        checkBox.addEventListener('change', (evt) => {
             if (evt.target.checked) {
-                const val = Math.round(subtract(price, decimalPercent)).toFixed();
-                console.log(val);
-                price = val;
-                const updatedPriceData = {
+                
+                const val = parseInt(Math.round(subtract(data.getPriceObj.price, decimalPercent)).toFixed());
+                data.setPrice = val;
+           
+                const itemsData = {
                     id: evt.target.id,
-                    tempPrice: val,
                     percent: evt.target.value
                 }
-                updateObjectById(priceObj.items, updatedPriceData);
-                setPrice(val, '');
+                data.setPushToPercentNumbers =  [itemsData];
+                updateUIElements(data.getPriceObj.price, data.getPriceObj.condition);
+                //console.log(data);
+                evt.stopImmediatePropagation();
             } else if (!evt.target.checked) {
-                priceObj.items = removeObjectById(priceObj.items, evt.target.id);
-                const updatedPercentages = getPercentages(Object.values(priceObj.items));
-                const updatedPrice = recalculatePrice(updatedPercentages, priceObj.initPrice);
-                setPrice(updatedPrice, '');
+                data.setPopFromPercentNumbers = evt.target.id;
+                const percentages = getPercentages(Object.values(data.getPriceObj.percentNumbers));
+                data.setPrice = parseInt(recalculatePrice(percentages, data.getPriceObj.initPrice));
+                updateUIElements(data.getPriceObj.price, data.getPriceObj.condition);
+                //console.log(data);
+                evt.stopImmediatePropagation();
             }
+            
         })
         
     }
 }
 
-function setTooltipPosition() {
+function openTab(evt) {
+    const tabContent = document.getElementsByClassName('tab-content');
+    const tabLinks = document.getElementsByClassName('tab-header-link');
+    const defectsData = document.querySelector('[data-id=quote-condition-data]');
+    const noDefectsSelector = document.getElementById('no_defects');
+    const withDefectsSelector = document.querySelector('[data-id=has_defects]');
+   
+    for (const content of tabContent) {
+        content.classList.remove('active'); 
+    }
+
+    for (const tabLink of tabLinks) {
+        tabLink.className = tabLink.className.replace(' active', '');
+    }
+
+    document.getElementById(evt.currentTarget.dataset.condition).classList.add('active');
+    evt.currentTarget.className += ' active';  
+      
+    if (evt.currentTarget.dataset.condition === 'newSealed') {
+        withDefectsSelector.style.display = 'none';
+        defectsData.style.display = 'none';
+        noDefectsSelector.checked = true;
+    } else {
+        withDefectsSelector.style.display = 'block';
+        resetCheckBoxes();
+    }
+}
+
+function getTabContents(data) {
+    const tabLinks = document.getElementsByClassName('tab-header-link');
+    
+    for (const tabLink of tabLinks) {
+        tabLink.addEventListener('click', (evt) => {
+            data.setInitPrice = evt.currentTarget.dataset.price;
+            data.setPrice = evt.currentTarget.dataset.price;
+            data.setCondition = evt.currentTarget.dataset.condition;
+            updateUIElements(data.getPriceObj.initPrice, data.getPriceObj.condition);
+            //console.log(data.getPriceObj);
+            openTab(evt); 
+        })
+    }
+    checkDefectConditions(data);
+}
+
+function setTooltipPosition(x, y) {
     const tooltips = document.querySelectorAll('.tooltip');
     for (const tooltip of tooltips) {
         tooltip.addEventListener('mouseover', (evt) => {
             const tooltipContent = evt.currentTarget.querySelector('.tooltiptext-wrapper');
             const current = evt.currentTarget;
-            tooltipContent.style.top = evt.pageY + current.scrollTop - current.offsetTop + 10 + 'px';
-            tooltipContent.style.left = evt.pageX + current.scrollLeft - current.offsetLeft + 10 + 'px';
+            tooltipContent.style.left = evt.pageX + current.scrollLeft - current.offsetLeft + x + 'px';
+            tooltipContent.style.top = evt.pageY + current.scrollTop - current.offsetTop + y + 'px';
+            
         })
     }
 }
 
-function setPriceAttribute(price) {
-    const tabs = document.querySelectorAll('.tab-header-link');
-    for (const tab of tabs) {
-        const percent  = tab.dataset.percent;
-        const decimalPercent = percent / 100;
-        tab.dataset.price = Math.round(price * decimalPercent).toFixed();
-    }
-};
-
 document.addEventListener('DOMContentLoaded', (evt) => {
     const activeTab = document.querySelector('.tab-header-link.active');
-    const initPrice = parseInt(activeTab.dataset.price);
+    const price = activeTab.dataset.price;
     const condition = activeTab.dataset.condition;
-    setPriceAttribute(initPrice)
-    setPrice(initPrice, condition); 
-    setTooltipPosition();
-    toggleConditionDataSelectors(initPrice, condition);
-    calculatePrice(initPrice);
+    setPriceAttributes(price);
+    const updateData = updatePrice();
+    const initPrice = updateData.setInitPrice = price;
+    const updatedCondition = updateData.setCondition = condition;
+    updateData.setPrice = price;
+    updateUIElements(initPrice, updatedCondition);
+    //console.log(updateData.getPriceObj);
+    setTooltipPosition(20, 0);
+    getTabContents(updateData);
 });
