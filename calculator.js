@@ -1,4 +1,4 @@
-function UpdatePrice() {
+function updatePrice() {
     
     const obj = {
         initPrice: Number,
@@ -226,7 +226,7 @@ document.addEventListener('DOMContentLoaded', (evt) => {
     const price = activeTab.dataset.price;
     const condition = activeTab.dataset.condition;
     setPriceAttributes(price);
-    const updateData = new UpdatePrice();
+    const updateData = updatePrice();
     const initPrice = updateData.setInitPrice = price;
     const updatedCondition = updateData.setCondition = condition;
     updateData.setPrice = price;
