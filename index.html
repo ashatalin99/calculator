@@ -10,7 +10,8 @@
             <div class="tab-container">
                 <div class="tab-header">
                     <!--
-                        Add data from DB to data-price attribute
+                        Add data to data-price attribute to flawless condition only
+                        Add data to data-percent attribute
                     /-->
                     <button class="tab-header-link" data-condition="poor" data-percent="75" data-price="">Poor</button>
                     <button class="tab-header-link" data-condition="fair" data-percent="85" data-price="">Fair</button>
@@ -46,18 +47,21 @@
                     </label>
                 </div>
                 <div data-id="quote-condition-data" class="quote-condition-data">
-
                     <h3>Use bellow check-boxes to best describe your laptop:</h3>
-
                     <div>
                         <form name="FormDeviceCondition" method="POST" action="/cash-cart/" id="FormDeviceCondition">
                             <label class="tooltip">
                                 Laptop Motherboard issues/Doesn't power on
-                                <!-- ids must be unique in order for code to work correctly-->
+                                <!-- 
+                                    ids of checkbox must be unique in order for calculator to work correctly
+                                    provide checkbox value from db
+                                -->
                                 <input type="checkbox" name="condition[1]" id="check1" value="60">
                                 <span></span>
+                                
                                 <div class="tooltiptext-wrapper">
                                     <div class="tooltiptext">
+                                        <!-- Provide tooltip data from db-->
                                         <dl>
                                             <dt>Select this option if your device has any of the issues below:</dt>
                                             <dd>Defective Motherboard</dd>
@@ -72,11 +76,15 @@
                             </label>
                             <label class="tooltip">
                                 Defective or broken screen
-                                <!-- ids must be unique in order for code to work correctly-->
+                                <!-- 
+                                    ids of checkbox must be unique in order for calculator to work correctly
+                                    provide checkbox value from db
+                                -->
                                 <input type="checkbox" name="condition[2]" id="check2" value="45">
                                 <span></span>
                                 <div class="tooltiptext-wrapper">
                                     <div class="tooltiptext">
+                                        <!-- Provide tooltip data from db-->
                                         <dl>
                                             <dt>Select this option if your device has any of the issues below:</dt>
                                             <dd>There is no image when device is on</dd>
@@ -90,11 +98,15 @@
                             </label>
                             <label class="tooltip">
                                 Missing or Defective hard/ssd drive
-                                <!-- ids must be unique in order for code to work correctly-->
+                                <!-- 
+                                    ids of checkbox must be unique in order for calculator to work correctly
+                                    provide checkbox value from db
+                                -->
                                 <input type="checkbox" name="condition[3]" id="check3" value="15">
                                 <span></span>
                                 <div class="tooltiptext-wrapper">
                                     <div class="tooltiptext">
+                                        <!-- Provide tooltip data from db-->
                                         <dl>
                                             <dt>Select this option if your device has any of the issues below:</dt>
                                             <dd>Your devices HDD makes clicking or/and grinding noises</dd>
@@ -105,11 +117,15 @@
                             </label>
                             <label class="tooltip">
                                 Missing/Bad/Not Genuine power adapter
-                                <!-- ids must be unique in order for code to work correctly-->
+                                <!-- 
+                                    ids of checkbox must be unique in order for calculator to work correctly
+                                    provide checkbox value from db
+                                -->
                                 <input type="checkbox" name="condition[5]" id="check5" value="15">
                                 <span></span>
                                 <div class="tooltiptext-wrapper">
                                     <div class="tooltiptext">
+                                        <!-- Provide tooltip data from db-->
                                         <dl>
                                             <dt>Select this option if your device has any of the issues below:</dt>
                                             <dd>Power Adapter Charger is defective or missing</dd>
@@ -121,11 +137,15 @@
                             </label>
                             <label class="tooltip">
                                 Missing/Bad/Not Genuine battery
-                                <!-- ids must be unique in order for code to work correctly-->
+                                <!-- 
+                                    ids of checkbox must be unique in order for calculator to work correctly
+                                    provide checkbox value from db
+                                -->
                                 <input type="checkbox" name="condition[6]" id="check6" value="15">
                                 <span></span>
                                 <div class="tooltiptext-wrapper">
                                     <div class="tooltiptext">
+                                        <!-- Provide tooltip data from db-->
                                         <dl>
                                             <dt>Select this option if your device has any of the issues below:</dt>
                                             <dd>The battery is lasts 20 minutes or less</dd>
@@ -138,11 +158,15 @@
                             </label>
                             <label class="tooltip">
                                 Defective Keyboard/Touchpad
-                                <!-- ids must be unique in order for code to work correctly-->
+                                <!-- 
+                                    ids of checkbox must be unique in order for calculator to work correctly
+                                    provide checkbox value from db
+                                -->
                                 <input type="checkbox" name="condition[7]" id="check7" value="20">
                                 <span></span>
                                 <div class="tooltiptext-wrapper">
                                     <div class="tooltiptext">
+                                        <!-- Provide tooltip data from db-->
                                         <dl>
                                             <dt>Select this option if your device has any of the issues below:</dt>
                                             <dd>Keyboard missing keys</dd>
@@ -154,11 +178,15 @@
                             </label>
                             <label class="tooltip">
                                 Bad or Missing CPU Processor
-                                <!-- ids must be unique in order for code to work correctly-->
+                                <!-- 
+                                    ids of checkbox must be unique in order for calculator to work correctly
+                                    provide checkbox value from db
+                                -->
                                 <input type="checkbox" name="condition[11]" id="check11" value="30">
                                 <span></span>
                                 <div class="tooltiptext-wrapper">
                                     <div class="tooltiptext">
+                                        <!-- Provide tooltip data from db-->
                                         <dl>
                                             <dt>Select this option if your device has any of the issues below:</dt>
                                             <dd>CPU Processor is Defective or Missing</dd>
@@ -168,11 +196,15 @@
                             </label>
                             <label class="tooltip">
                                 RAM Memory is Missing or Broken
-                                <!-- ids must be unique in order for code to work correctly-->
+                                <!-- 
+                                    ids of checkbox must be unique in order for calculator to work correctly
+                                    provide checkbox value from db
+                                -->
                                 <input type="checkbox" name="condition[13]" id="check13" value="15">
                                 <span></span>
                                 <div class="tooltiptext-wrapper">
                                     <div class="tooltiptext">
+                                        <!-- Provide tooltip data from db-->
                                         <dl>
                                             <dt>Select this option if your device has any of the issues below:</dt>
                                             <dd>RAM Memory is Defective or Missing</dd>
@@ -182,11 +214,15 @@
                             </label>
                             <label class="tooltip">
                                 Device Housing missing parts or pieces
-                                <!-- ids must be unique in order for code to work correctly-->
+                                <!-- 
+                                    ids of checkbox must be unique in order for calculator to work correctly
+                                    provide checkbox value from db
+                                -->
                                 <input type="checkbox" name="condition[16]" id="check16" value="30">
                                 <span></span>
                                 <div class="tooltiptext-wrapper">
                                     <div class="tooltiptext">
+                                        <!-- Provide tooltip data from db-->
                                         <dl>
                                             <dt>Select this option if your device has any of the issues below:</dt>
                                             <dd>Device Housing missing parts or pieces</dd>
@@ -197,11 +233,15 @@
                             </label>
                             <label class="tooltip">
                                 Video\Graphics Card missing or having Issues
-                                <!-- ids must be unique in order for code to work correctly-->
+                                <!-- 
+                                    ids of checkbox must be unique in order for calculator to work correctly
+                                    provide checkbox value from db
+                                -->
                                 <input type="checkbox" name="condition[20]" id="check20" value="45">
                                 <span></span>
                                 <div class="tooltiptext-wrapper">
                                     <div class="tooltiptext">
+                                        <!-- Provide tooltip data from db-->
                                         <dl>
                                             <dt>Select this option if your device has any of the issues below:</dt>
                                             <dd>VideoGraphics Card is defective or missing</dd>
@@ -211,11 +251,15 @@
                             </label>
                             <label class="tooltip">
                                 Missing or Defective CD/DVD/Blu-Ray Drive
-                                <!-- ids must be unique in order for code to work correctly-->
+                                <!-- 
+                                    ids of checkbox must be unique in order for calculator to work correctly
+                                    provide checkbox value from db
+                                -->
                                 <input type="checkbox" name="condition[4]" id="check4" value="15">
                                 <span></span>
                                 <div class="tooltiptext-wrapper">
                                     <div class="tooltiptext">
+                                        <!-- Provide tooltip data from db-->
                                         <dl>
                                             <dt>Select this option if your device has any of the issues below:</dt>
                                             <dd>Optical Drive is defective or missing</dd>
@@ -226,11 +270,15 @@
                             </label>
                             <label class="tooltip">
                                 Overheating issues
-                                <!-- ids must be unique in order for code to work correctly-->
+                                <!-- 
+                                    ids of checkbox must be unique in order for calculator to work correctly
+                                    provide checkbox value from db
+                                -->
                                 <input type="checkbox" name="condition[9]" id="check9" value="30">
                                 <span></span>
                                 <div class="tooltiptext-wrapper">
                                     <div class="tooltiptext">
+                                        <!-- Provide tooltip data from db-->
                                         <dl>
                                             <dt>Select this option if your device has any of the issues below:</dt>
                                             <dd>Overheating issues</dd>
@@ -240,11 +288,15 @@
                             </label>
                             <label class="tooltip">
                                 Locked BIOS or lost admin password
-                                <!-- ids must be unique in order for code to work correctly-->
+                                <!-- 
+                                    ids of checkbox must be unique in order for calculator to work correctly
+                                    provide checkbox value from db
+                                -->
                                 <input type="checkbox" name="condition[12]" id="check12" value="70">
                                 <span></span>
                                 <div class="tooltiptext-wrapper">
                                     <div class="tooltiptext">
+                                        <!-- Provide tooltip data from db-->
                                         <dl>
                                             <dt>Select this option if your device has any of the issues below:</dt>
                                             <dd>Locked BIOS or lost admin password</dd>
