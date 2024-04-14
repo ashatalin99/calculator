@@ -23,7 +23,7 @@ function Calculator() {
     }
 
     this.setPushToPercents = function(newPercents) {
-        if (Array.isArray(newPercents)) {
+        if ((Array.isArray(newPercents) && (!this.percents.some(obj => obj.id === newPercents.id)))) {
             this.percents.push(...newPercents);
         } 
     }
