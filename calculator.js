@@ -25,7 +25,6 @@ function Calculator() {
     this.setPushToPercents = function(newPercents) {
         if (Array.isArray(newPercents)) {
             this.percents.push(...newPercents);
-            //console.log('New objects added to array:', this._percentNumbers);
         } 
     }
 
@@ -33,7 +32,6 @@ function Calculator() {
         const index = this.percents.findIndex(obj => obj.id === idToRemove);
         if (index !== -1) {
             this.percents.splice(index, 1);
-            //console.log('Array after removing object with ID', idToRemove + ':', this._percentNumbers);
         }
     }
 
@@ -54,7 +52,6 @@ function showTabContents(calculator, links) {
             calculator.setPrice(evt.currentTarget.dataset.price);
             calculator.setCondition(evt.currentTarget.dataset.condition);
             updateUIElements(calculator.getPriceCondition());
-            console.log(calculator.getPriceCondition());
             openTab(evt); 
         })
     }
@@ -126,8 +123,6 @@ function checkDefectConditions(calculator) {
             } else {
                 defectsList.style.display = "none";
                 calculator.setPrice(calculator.getPriceCondition.initPrice);
-                //calculator.setPercentNumbersToNull = [];
-                //console.log(data)
                 resetCheckBoxes();
                 updateUIElements(calculator.getPriceCondition());
             } 
