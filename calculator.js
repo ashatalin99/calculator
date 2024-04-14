@@ -35,6 +35,10 @@ function Calculator() {
         }
     }
 
+    this.setPercentsToNull = function() {
+        this.percents = []
+    }
+
     this.getPriceCondition = function() {
         return {
             initPrice: this.initPrice,
@@ -122,7 +126,8 @@ function checkDefectConditions(calculator) {
                 updatePrice(calculator);
             } else {
                 defectsList.style.display = "none";
-                calculator.setPrice(calculator.getPriceCondition.initPrice);
+                calculator.setPrice(calculator.getPriceCondition().initPrice);
+                calculator.setPercentsToNull();
                 resetCheckBoxes();
                 updateUIElements(calculator.getPriceCondition());
             } 
