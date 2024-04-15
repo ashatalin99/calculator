@@ -1,6 +1,8 @@
 
 function Calculator() {
-    this.percents = []
+    this.calculatePrice = new CalculatePrice();
+    this.addRemovePercent = new AddRemovePercents();
+    this._percents = [];
 
     this.setInitialAttributes = function(price, tabs) {
         for (const tab of tabs) {
@@ -18,25 +20,24 @@ function Calculator() {
         this.price = parseInt(price);
     }
 
+    this.resetPrice = function() {
+        this.price = parseInt(this.calculatePrice.recalculatePrice(this._percents, this.getPriceCondition().initPrice));
+    }
+
     this.setCondition = function(condition) {
         this.condition = condition;
     }
 
-    this.setPushToPercents = function(newPercents) {
-        if ((Array.isArray(newPercents) && (!this.percents.some(obj => obj.id === newPercents.id)))) {
-            this.percents.push(...newPercents);
-        } 
+    this.addPercent = function(percents) {
+        this.addRemovePercent.add(this._percents, percents);
     }
 
-    this.setPopFromPercents = function(idToRemove) {
-        const index = this.percents.findIndex(obj => obj.id === idToRemove);
-        if (index !== -1) {
-            this.percents.splice(index, 1);
-        }
+    this.removePercent = function(id) {
+        this.addRemovePercent.remove(this._percents, id);
     }
 
-    this.setPercentsToNull = function() {
-        this.percents = []
+    this.resetPercent = function() {
+        this.addRemovePercent.reset();
     }
 
     this.getPriceCondition = function() {
@@ -44,9 +45,51 @@ function Calculator() {
             initPrice: this.initPrice,
             price: this.price,
             condition: this.condition,
-            percents: this.percents 
+            percents: this._percents 
         }
     }
+}
+
+function CalculatePrice() {
+    this.subtract = function(value, percent) {
+        return value - (value * percent);
+    }
+
+    this.getPercentages = function(array) {
+        const newArray = Object.values(array).map(obj => obj.percent);
+        return newArray;
+    }
+
+    this.recalculatePrice = function(array, initialValue) {
+        const percents = this.getPercentages(array); 
+        let result = initialValue;
+        for (let i = 0; i < percents.length; i++) {
+            const decimalPercentage = percents[i] / 100;
+            const subtraction = result * decimalPercentage;
+            result -= subtraction;
+        }
+        return Math.round(result).toFixed();
+    }
+}
+
+function AddRemovePercents() {
+    this.add = function(percents, newPercents) {
+        if ((Array.isArray(newPercents) && (!percents.some(obj => obj.id === newPercents.id)))) {
+            percents.push(...newPercents);
+        } 
+    }
+
+    this.remove = function(percents, idToRemove) {
+        const index = percents.findIndex(obj => obj.id === idToRemove);
+        if (index !== -1) {
+            percents.splice(index, 1);
+        }
+    }
+
+    this.reset = function() {
+        return []
+    }
+
 }
 
 function showTabContents(calculator, links) {
@@ -65,26 +108,6 @@ function showTabContents(calculator, links) {
 
 function updatePrice(calculator) {
     const checkBoxes = document.querySelectorAll('#FormDeviceCondition input[type=checkbox]');
-    const subtract = function(value, percent) {
-        return value - (value * percent);
-    }
-
-    const getPercentages = function(array) {
-        var newArray = array.map(function(obj) {
-            return obj.percent; 
-        });
-        return newArray;
-    }
-
-    const recalculatePrice = function(percentages, initialValue) {
-        let result = initialValue;
-        for (let i = 0; i < percentages.length; i++) {
-            const decimalPercentage = percentages[i] / 100;
-            const subtraction = result * decimalPercentage;
-            result -= subtraction;
-        }
-        return Math.round(result).toFixed();
-    }
 
     for( const checkBox of checkBoxes) {
         const percentValue = parseInt(checkBox.value);
@@ -92,25 +115,22 @@ function updatePrice(calculator) {
         
         checkBox.addEventListener('change', (evt) => {
             if (evt.target.checked) {
-                const val = parseInt(Math.round(subtract(calculator.getPriceCondition().price, decimalPercent)).toFixed());
+                const val = parseInt(Math.round(calculator.calculatePrice.subtract(calculator.getPriceCondition().price, decimalPercent)).toFixed());
                 calculator.setPrice(val);
                 const itemsData = {
                     id: evt.target.id,
-                    percent: evt.target.value
+                    percent: parseInt(evt.target.value)
                 }
-                calculator.setPushToPercents([itemsData]);
+                calculator.addPercent([itemsData]);
                 updateUIElements(calculator.getPriceCondition());
                 evt.stopImmediatePropagation();
             } else if (!evt.target.checked) {
-                calculator.setPopFromPercents(evt.target.id);
-                const percentages = getPercentages(Object.values(calculator.getPriceCondition().percents));
-                calculator.setPrice(parseInt(recalculatePrice(percentages, calculator.getPriceCondition().initPrice)));
+                calculator.removePercent(evt.target.id);
+                calculator.resetPrice();
                 updateUIElements(calculator.getPriceCondition());
                 evt.stopImmediatePropagation();
             }
-            
         })
-        
     }
 }
 
@@ -120,14 +140,13 @@ function checkDefectConditions(calculator) {
     
     for (const selector of conditionSelectors) {
         selector.addEventListener('change', (evt) => {
-            
             if (evt.target.id === 'has_defects') {
                 defectsList.style.display = "block";
                 updatePrice(calculator);
             } else {
                 defectsList.style.display = "none";
                 calculator.setPrice(calculator.getPriceCondition().initPrice);
-                calculator.setPercentsToNull();
+                calculator.resetPercent();
                 resetCheckBoxes();
                 updateUIElements(calculator.getPriceCondition());
             } 
