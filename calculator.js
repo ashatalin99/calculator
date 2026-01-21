@@ -1,3 +1,63 @@
+/**
+ * Pure calculation function for testing and reusability
+ * @param {number} basePrice - Base price from CMS
+ * @param {Array<{id: string, percent: number}>} defects - Selected defects
+ * @param {boolean} debug - Enable debug logging (default: false)
+ * @returns {number} Final price (always >= 1.00)
+ */
+function calculateFinalPrice(basePrice, defects, debug = false) {
+    const startPrice = parseFloat(basePrice) || 0;
+    let result = startPrice;
+
+    // Validation
+    if (isNaN(result) || result <= 0) {
+        console.error('[Calculator] Invalid base price:', basePrice, '| Returning minimum $1.00');
+        return 1.00;
+    }
+
+    // Extract percentages and sort by severity (DESC)
+    const percents = defects.map(d => d.percent).sort((a, b) => b - a);
+
+    if (debug && defects.length > 0) {
+        console.log('[Calculator] Starting calculation:', {
+            basePrice: startPrice,
+            defectsCount: defects.length,
+            discounts: percents.join('%, ') + '%'
+        });
+    }
+
+    // Apply each discount multiplicatively
+    for (let i = 0; i < percents.length; i++) {
+        const decimalPercentage = percents[i] / 100;
+        const preBefore = result;
+        result = result * (1 - decimalPercentage);
+
+        if (debug) {
+            console.log(`  [${i + 1}] Apply ${percents[i]}%: $${preBefore.toFixed(2)} → $${result.toFixed(2)}`);
+        }
+    }
+
+    // Round to 2 decimals for currency
+    result = Math.round(result * 100) / 100;
+
+    // Enforce minimum price
+    const beforeClamp = result;
+    result = Math.max(1.00, result);
+
+    if (result === 1.00 && beforeClamp < 1.00) {
+        console.warn('[Calculator] Minimum price enforced: $' + beforeClamp.toFixed(2) + ' → $1.00');
+    }
+
+    if (debug) {
+        console.log('[Calculator] Final price:', {
+            calculated: beforeClamp,
+            final: result,
+            minimumEnforced: result === 1.00 && beforeClamp < 1.00
+        });
+    }
+
+    return result;
+}
 
 function Calculator() {
     this.calculatePrice = new CalculatePrice();
@@ -6,22 +66,23 @@ function Calculator() {
 
     this.setInitialAttributes = function(price, tabs) {
         for (const tab of tabs) {
-            const percent  = tab.dataset.percent;
+            const percent = tab.dataset.percent;
             const decimalPercent = percent / 100;
-            tab.dataset.price = Math.round(price * decimalPercent).toFixed();
+            // Store as number (remove .toFixed() which returns string)
+            tab.dataset.price = Math.round(price * decimalPercent * 100) / 100;
         }
     }
 
     this.setInitPrice = function(price) {
-        this.initPrice = parseInt(price);
+        this.initPrice = parseFloat(price); // Preserve decimals
     }
 
     this.setPrice = function(price) {
-        this.price = parseInt(price);
+        this.price = parseFloat(price); // Preserve decimals
     }
 
     this.resetPrice = function() {
-        this.price = parseInt(this.calculatePrice.recalculatePrice(this._percents, this.getPriceCondition().initPrice));
+        this.price = this.calculatePrice.recalculatePrice(this._percents, this.getPriceCondition().initPrice);
     }
 
     this.setCondition = function(condition) {
@@ -61,22 +122,24 @@ function CalculatePrice() {
     }
 
     this.recalculatePrice = function(array, initialValue) {
-        const percents = this.getPercentages(array); 
-        let result = initialValue;
-        for (let i = 0; i < percents.length; i++) {
-            const decimalPercentage = percents[i] / 100;
-            const subtraction = result * decimalPercentage;
-            result -= subtraction;
-        }
-        return Math.round(result).toFixed();
+        // Use the pure calculation function
+        return calculateFinalPrice(initialValue, array);
     }
 }
 
 function AddRemovePercents() {
     this.add = function(percents, newPercents) {
-        if ((Array.isArray(newPercents) && (!percents.some(obj => obj.id === newPercents.id)))) {
-            percents.push(...newPercents);
-        } 
+        if (!Array.isArray(newPercents)) {
+            console.error('newPercents must be an array');
+            return;
+        }
+
+        // Add only items that don't already exist
+        newPercents.forEach(newItem => {
+            if (!percents.some(obj => obj.id === newItem.id)) {
+                percents.push(newItem);
+            }
+        });
     }
 
     this.remove = function(percents, idToRemove) {
@@ -109,49 +172,77 @@ function showTabContents(calculator, links) {
 function updatePrice(calculator) {
     const checkBoxes = document.querySelectorAll('#FormDeviceCondition input[type=checkbox]');
 
-    for( const checkBox of checkBoxes) {
-        const percentValue = parseInt(checkBox.value);
-        const decimalPercent = percentValue / 100;
-        
+    for (const checkBox of checkBoxes) {
+        const percentValue = parseFloat(checkBox.value);
+
+        // Validate checkbox value
+        if (isNaN(percentValue) || percentValue < 0) {
+            console.error('Invalid checkbox percent:', checkBox.value);
+            continue;
+        }
+
         checkBox.addEventListener('change', (evt) => {
             if (evt.target.checked) {
-                const val = parseInt(Math.round(calculator.calculatePrice.subtract(calculator.getPriceCondition().price, decimalPercent)).toFixed());
-                calculator.setPrice(val);
+                // Add to defects array
                 const itemsData = {
                     id: evt.target.id,
-                    percent: parseInt(evt.target.value)
-                }
+                    percent: percentValue
+                };
                 calculator.addPercent([itemsData]);
-                updateUIElements(calculator.getPriceCondition());
-                evt.stopImmediatePropagation();
-            } else if (!evt.target.checked) {
-                calculator.removePercent(evt.target.id);
+
+                console.log('[Calculator] Defect added:', {
+                    id: evt.target.id,
+                    percent: percentValue + '%',
+                    totalDefects: calculator._percents.length
+                });
+
+                // CRITICAL FIX: Always recalculate from base price (order-independent)
                 calculator.resetPrice();
                 updateUIElements(calculator.getPriceCondition());
-                evt.stopImmediatePropagation();
+
+                console.log('[Calculator] Price updated:', calculator.getPriceCondition().price);
+            } else {
+                // Remove from defects and recalculate
+                calculator.removePercent(evt.target.id);
+
+                console.log('[Calculator] Defect removed:', {
+                    id: evt.target.id,
+                    totalDefects: calculator._percents.length
+                });
+
+                calculator.resetPrice();
+                updateUIElements(calculator.getPriceCondition());
+
+                console.log('[Calculator] Price updated:', calculator.getPriceCondition().price);
             }
-        })
+        });
     }
 }
 
 function checkDefectConditions(calculator) {
     const conditionSelectors = document.querySelectorAll('.quote-condition-choices input');
     const defectsList = document.querySelector('[data-id=quote-condition-data]');
-    
+    const checkBoxes = document.querySelectorAll('#FormDeviceCondition input[type=checkbox]');
+
+    // CRITICAL FIX: Attach checkbox listeners ONCE on initialization (not on every radio change)
+    updatePrice(calculator);
+
     for (const selector of conditionSelectors) {
         selector.addEventListener('change', (evt) => {
             if (evt.target.id === 'has_defects') {
                 defectsList.style.display = "block";
-                updatePrice(calculator);
+                // Enable checkboxes instead of re-attaching listeners
+                checkBoxes.forEach(cb => cb.disabled = false);
             } else {
                 defectsList.style.display = "none";
+                // Disable checkboxes
+                checkBoxes.forEach(cb => cb.disabled = true);
                 calculator.setPrice(calculator.getPriceCondition().initPrice);
                 calculator.resetPercent();
                 resetCheckBoxes();
                 updateUIElements(calculator.getPriceCondition());
-            } 
-           
-        })
+            }
+        });
     }
 }
 
@@ -194,8 +285,11 @@ function resetCheckBoxes() {
 }
 
 function updateUIElements(data) {
-    document.querySelector('[data-id=priceToDispaly]').textContent = data.price;
-    document.getElementById('device_price').value = data.price;
+    // Format price as currency with 2 decimals
+    const formattedPrice = parseFloat(data.price).toFixed(2);
+    // NOTE: Typo in HTML: "priceToDispaly" should be "priceToDisplay"
+    document.querySelector('[data-id=priceToDispaly]').textContent = formattedPrice;
+    document.getElementById('device_price').value = formattedPrice;
     document.getElementById('gadget_cosmetic_condition').value = data.condition;
 }
 
@@ -211,12 +305,54 @@ function setTooltipPosition(x, y) {
     }
 }
 
-document.addEventListener('DOMContentLoaded', (evt) => {
+document.addEventListener('DOMContentLoaded', () => {
+    console.log('[Calculator] Initializing...');
+
     const activeTab = document.querySelector('.tab-header-link.active');
     const tabs = document.querySelectorAll('.tab-header-link:not(.active)');
     const tabLinks = document.querySelectorAll('.tab-header-link');
-    const price = activeTab.dataset.price;
+
+    // Sanitize and validate base price from CMS
+    const rawPrice = activeTab.dataset.price;
+    const price = parseFloat(rawPrice);
     const condition = activeTab.dataset.condition;
+
+    console.log('[Calculator] CMS Data:', {
+        rawPrice: rawPrice,
+        parsedPrice: price,
+        condition: condition,
+        tabCount: tabs.length
+    });
+
+    // Validation with fallback
+    if (!rawPrice || rawPrice.trim() === '' || isNaN(price) || price <= 0) {
+        console.error('[Calculator] ❌ CRITICAL: Invalid base price from CMS:', {
+            rawValue: rawPrice,
+            parsedValue: price,
+            reason: !rawPrice ? 'empty/null' : isNaN(price) ? 'not a number' : 'zero or negative'
+        });
+        console.warn('[Calculator] Using fallback price: $1.00');
+
+        alert('Price information unavailable. Please contact support or refresh the page.');
+
+        // Set fallback minimum price
+        const fallbackPrice = 1.00;
+        activeTab.dataset.price = fallbackPrice;
+
+        // Initialize with fallback
+        const calculator = new Calculator();
+        calculator.setInitialAttributes(fallbackPrice, tabs);
+        calculator.setInitPrice(fallbackPrice);
+        calculator.setPrice(fallbackPrice);
+        calculator.setCondition(condition);
+        updateUIElements(calculator.getPriceCondition());
+        showTabContents(calculator, tabLinks);
+
+        console.log('[Calculator] ⚠️ Initialized with fallback (check CMS configuration)');
+        return;
+    }
+
+    // Normal initialization
     const calculator = new Calculator();
     calculator.setInitialAttributes(price, tabs);
     calculator.setInitPrice(price);
@@ -224,4 +360,10 @@ document.addEventListener('DOMContentLoaded', (evt) => {
     calculator.setCondition(condition);
     updateUIElements(calculator.getPriceCondition());
     showTabContents(calculator, tabLinks);
+
+    console.log('[Calculator] ✓ Initialized successfully:', {
+        basePrice: price,
+        condition: condition,
+        ready: true
+    });
 });
