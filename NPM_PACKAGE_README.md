@@ -86,11 +86,24 @@ Key sections:
       "import": "./dist/index.mjs",
       "require": "./dist/index.js"
     },
-    "./styles": "./dist/calculator.css"
+    "./styles": {
+      "import": "./dist/calculator.css",
+      "require": "./dist/calculator.css"
+    },
+    "./types": {
+      "types": "./dist/types.d.ts",
+      "import": "./dist/types.mjs",
+      "require": "./dist/types.js"
+    }
   },
   "peerDependencies": {             // User must install
     "react": "^18.0.0 || ^19.0.0",
     "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "next": {
+      "optional": true              // Next.js features are optional
+    }
   }
 }
 ```
@@ -101,13 +114,30 @@ Build configuration using tsup (fast bundler):
 
 ```typescript
 export default defineConfig({
-  entry: { index: 'src/index.ts' },
+  entry: {
+    index: 'src/index.ts',
+    types: 'src/lib/calculator/types.ts'  // Separate types entry
+  },
   format: ['cjs', 'esm'],           // Both formats
   dts: true,                        // Generate .d.ts files
-  external: ['react', 'react-dom'], // Don't bundle peer deps
+  external: [
+    'react',
+    'react-dom',
+    'next',
+    'next/cache'                    // Next.js is optional
+  ],
   clean: true,                      // Clean dist/ before build
+  sourcemap: true,                  // Generate source maps
+  target: 'es2020',                 // Modern browsers
+  onSuccess: 'cp src/components/calculator/calculator.module.css dist/calculator.css'
 });
 ```
+
+**Key points**:
+- Bundles both ESM and CJS formats
+- CSS is copied separately (not bundled with JS)
+- Next.js imports are marked as external (optional dependency)
+- Source maps included for debugging
 
 ### `src/index.ts`
 
@@ -319,6 +349,21 @@ examples/
 
 ## 🧪 Testing the Package
 
+### Run Tests
+
+```bash
+# Run all tests (40 tests)
+npm test
+
+# Watch mode
+npm run test:watch
+
+# Coverage report
+npm run test:coverage
+```
+
+**Current test status**: ✅ 40/40 tests passing
+
 ### Local Testing
 
 ```bash
@@ -329,6 +374,20 @@ npm pack
 # Install in test project
 cd ../test-project
 npm install ../offer-calculator/your-org-offer-calculator-2.0.0.tgz
+```
+
+### Test Locally with npm link
+
+```bash
+# In the package directory
+npm link
+
+# In your test project
+cd ../test-project
+npm link @your-org/offer-calculator
+
+# Use it
+import { OfferCalculator } from '@your-org/offer-calculator';
 ```
 
 ### Automated Testing

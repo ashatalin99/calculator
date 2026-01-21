@@ -158,7 +158,7 @@ export function calculateOffer(
 function createMinimumOfferResult(
   basePrice: number,
   conditionMultiplier: number,
-  selectedDefects: DefectAdjustment[],
+  _selectedDefects: DefectAdjustment[],
   minimumOffer: number
 ): CalculationResult {
   return {

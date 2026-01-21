@@ -44,7 +44,8 @@ export async function fetchCalculatorConfig(
   const url = `${apiUrl}?deviceId=${encodeURIComponent(deviceId)}`;
 
   try {
-    // Fetch with Next.js caching
+    // Fetch with optional Next.js caching
+    // The 'next' property is a Next.js extension to fetch
     const response = await fetch(url, {
       next: {
         revalidate: 3600, // Cache for 1 hour
@@ -272,6 +273,7 @@ export async function revalidateCalculatorConfig(
 ): Promise<void> {
   try {
     // Use Next.js revalidateTag (requires App Router)
+    // @ts-expect-error - next/cache is an optional peer dependency
     const { revalidateTag } = await import('next/cache');
     revalidateTag(`calculator-config-${deviceId}`);
     console.log(`[revalidateCalculatorConfig] Cache cleared for ${deviceId}`);

@@ -75,7 +75,10 @@ export function ConditionTabs({
           return;
       }
 
-      onSelectCondition(conditions[newIndex].id);
+      const nextCondition = conditions[newIndex];
+      if (nextCondition) {
+        onSelectCondition(nextCondition.id);
+      }
     },
     [conditions, onSelectCondition]
   );

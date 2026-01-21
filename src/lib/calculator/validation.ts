@@ -105,13 +105,21 @@ function normalizeDefects(raw: any): DefectAdjustment[] {
           ? Math.max(0, Math.min(100, percent))
           : 0;
 
-      return {
+      const defect: DefectAdjustment = {
         id: String(item.id),
         label: String(item.label),
         percent: validPercent,
-        description: item.description ? String(item.description) : undefined,
-        category: item.category ? String(item.category) : undefined,
       };
+
+      // Only include optional properties if they exist
+      if (item.description) {
+        defect.description = String(item.description);
+      }
+      if (item.category) {
+        defect.category = String(item.category);
+      }
+
+      return defect;
     });
 }
 
@@ -148,14 +156,20 @@ function normalizeConditions(raw: any): ConditionTier[] {
       // Compute multiplier: percent / 100
       const multiplier = validPercent / 100;
 
-      return {
+      const condition: ConditionTier = {
         id: String(item.id),
         label: String(item.label),
         percent: validPercent,
         multiplier,
         description: item.description ? String(item.description) : '',
-        isDefault: Boolean(item.isDefault),
       };
+
+      // Only include isDefault if it's explicitly true
+      if (item.isDefault) {
+        condition.isDefault = true;
+      }
+
+      return condition;
     });
 
   // If no conditions were valid, return defaults

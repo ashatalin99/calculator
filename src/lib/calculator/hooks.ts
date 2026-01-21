@@ -90,7 +90,22 @@ export function useOfferCalculator(
    */
   const currentCondition = useMemo<ConditionTier>(() => {
     const found = config.conditions.find((c) => c.id === selectedConditionId);
-    return found || config.conditions[0];
+    if (found) return found;
+
+    // Fallback to first condition
+    const firstCondition = config.conditions[0];
+    if (!firstCondition) {
+      // Last resort: create a default condition if config is invalid
+      return {
+        id: 'default',
+        label: 'Default',
+        percent: 100,
+        multiplier: 1.0,
+        description: 'Default condition',
+        isDefault: true,
+      };
+    }
+    return firstCondition;
   }, [config.conditions, selectedConditionId]);
 
   /**
