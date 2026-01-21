@@ -1,0 +1,55 @@
+# Source files (only ship dist/)
+src/
+tests/
+
+# Config files
+tsconfig.json
+tsup.config.ts
+vitest.config.ts
+.eslintrc.js
+.prettierrc
+
+# Git
+.git
+.gitignore
+.github
+
+# CI/CD
+.travis.yml
+.circleci
+.github
+
+# Development
+node_modules
+.env
+.env.local
+*.log
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+.DS_Store
+
+# Test artifacts
+coverage/
+.nyc_output/
+
+# Build artifacts (except dist)
+*.tsbuildinfo
+
+# Documentation (keep README.md)
+docs/
+examples/
+
+# Original vanilla JS files (not needed in package)
+calculator.js
+calculator.test.js
+index.html
+style.css
+test-runner.html
+mossy-drifting-starlight.md
+
+# App-specific (Next.js)
+src/app/
