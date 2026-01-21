@@ -1,0 +1,385 @@
+/**
+ * Offer Calculator Styles (CSS Module)
+ *
+ * This stylesheet provides base styles for the calculator component.
+ * All styles are scoped to the component via CSS Modules.
+ *
+ * Customization:
+ * - Override these styles by providing a className prop
+ * - Use CSS custom properties (variables) for theming
+ * - Import and extend in your own stylesheets
+ */
+
+/* ============================================================================
+   CALCULATOR CONTAINER
+   ========================================================================= */
+
+.calculator {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.calculator__header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.calculator__title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+  color: #1a1a1a;
+}
+
+.calculator__subtitle {
+  font-size: 1rem;
+  color: #666;
+  margin: 0;
+}
+
+.calculator__section {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: #f9f9f9;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+}
+
+.calculator__sectionTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 1rem 0;
+  color: #333;
+}
+
+.calculator__hint {
+  font-size: 0.875rem;
+  color: #666;
+  margin: 0 0 1rem 0;
+  font-style: italic;
+}
+
+/* ============================================================================
+   DEFECTS TOGGLE (Radio Buttons)
+   ========================================================================= */
+
+.calculator__defectsToggle {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.calculator__radioLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0.75rem 1.25rem;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.calculator__radioLabel:has(input:checked) {
+  border-color: #007bff;
+  background: #e7f3ff;
+}
+
+.calculator__radioLabel:hover {
+  border-color: #999;
+}
+
+.calculator__radioInput {
+  width: 1.25rem;
+  height: 1.25rem;
+  cursor: pointer;
+}
+
+/* ============================================================================
+   ERROR STATES
+   ========================================================================= */
+
+.calculator__error {
+  padding: 2rem;
+  background: #fee;
+  border: 1px solid #fcc;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.calculator__error h2 {
+  color: #c00;
+  margin: 0 0 1rem 0;
+}
+
+.calculator__error p {
+  color: #666;
+  margin: 0 0 1rem 0;
+}
+
+.calculator__errorButton {
+  padding: 0.75rem 1.5rem;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.calculator__errorButton:hover {
+  background: #0056b3;
+}
+
+.calculator__errorDetails {
+  margin-top: 1rem;
+  text-align: left;
+  background: #f5f5f5;
+  padding: 1rem;
+  border-radius: 4px;
+  font-size: 0.875rem;
+}
+
+.calculator__errorDetails pre {
+  margin: 0.5rem 0 0 0;
+  overflow-x: auto;
+}
+
+/* ============================================================================
+   RESPONSIVE DESIGN
+   ========================================================================= */
+
+@media (max-width: 640px) {
+  .calculator {
+    padding: 1rem;
+  }
+
+  .calculator__title {
+    font-size: 1.5rem;
+  }
+
+  .calculator__section {
+    padding: 1rem;
+  }
+
+  .calculator__defectsToggle {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
+
+/* ============================================================================
+   GLOBAL COMPONENT STYLES (Non-scoped)
+   Note: These are fallback styles for sub-components
+   ========================================================================= */
+
+/* Condition Tabs */
+:global(.condition-tabs__list) {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+:global(.condition-tabs__tab) {
+  flex: 1;
+  min-width: 120px;
+  padding: 1rem;
+  background: white;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 1rem;
+  text-align: center;
+}
+
+:global(.condition-tabs__tab:hover) {
+  border-color: #999;
+  background: #f5f5f5;
+}
+
+:global(.condition-tabs__tab--active) {
+  border-color: #007bff;
+  background: #e7f3ff;
+  font-weight: 600;
+}
+
+:global(.condition-tabs__tab-label) {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+:global(.condition-tabs__tab-multiplier) {
+  display: block;
+  font-size: 0.875rem;
+  color: #666;
+}
+
+:global(.condition-tabs__panel) {
+  padding: 1rem;
+  background: #f0f8ff;
+  border-radius: 4px;
+  border-left: 4px solid #007bff;
+}
+
+:global(.condition-tabs__description) {
+  margin: 0;
+  color: #555;
+  font-size: 0.9375rem;
+}
+
+/* Defect Checkboxes */
+:global(.defect-checkbox) {
+  position: relative;
+  margin-bottom: 0.75rem;
+}
+
+:global(.defect-checkbox__label) {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+:global(.defect-checkbox__label:hover) {
+  background: #f9f9f9;
+  border-color: #999;
+}
+
+:global(.defect-checkbox__input) {
+  width: 1.25rem;
+  height: 1.25rem;
+  cursor: pointer;
+}
+
+:global(.defect-checkbox__text) {
+  flex: 1;
+  font-size: 0.9375rem;
+}
+
+:global(.defect-checkbox__percent) {
+  color: #d9534f;
+  font-weight: 600;
+}
+
+:global(.defect-checkbox__info-icon) {
+  font-size: 1rem;
+  opacity: 0.6;
+}
+
+:global(.defect-checkbox__tooltip) {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+  background: #333;
+  color: white;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Price Display */
+:global(.price-display) {
+  text-align: center;
+}
+
+:global(.price-display__main) {
+  padding: 2rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+:global(.price-display__label) {
+  display: block;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+  opacity: 0.9;
+}
+
+:global(.price-display__value) {
+  display: block;
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+:global(.price-display__warning) {
+  padding: 0.75rem;
+  background: #fff3cd;
+  border: 1px solid #ffc107;
+  border-radius: 4px;
+  color: #856404;
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+}
+
+:global(.price-display__breakdown) {
+  background: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 1rem;
+  text-align: left;
+}
+
+:global(.price-display__breakdown h4) {
+  margin: 0 0 1rem 0;
+  font-size: 1rem;
+  color: #333;
+}
+
+:global(.price-display__breakdown-list) {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem 1rem;
+  font-size: 0.875rem;
+}
+
+:global(.price-display__breakdown-list dt) {
+  font-weight: 600;
+  color: #555;
+}
+
+:global(.price-display__breakdown-list dd) {
+  margin: 0;
+  color: #333;
+}
+
+:global(.price-display__breakdown-list ul) {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+:global(.price-display__breakdown-list li) {
+  margin-bottom: 0.25rem;
+}
+
+@media (max-width: 640px) {
+  :global(.price-display__value) {
+    font-size: 2rem;
+  }
+
+  :global(.condition-tabs__list) {
+    flex-direction: column;
+  }
+
+  :global(.condition-tabs__tab) {
+    min-width: 0;
+  }
+}

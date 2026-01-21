@@ -287,8 +287,7 @@ function resetCheckBoxes() {
 function updateUIElements(data) {
     // Format price as currency with 2 decimals
     const formattedPrice = parseFloat(data.price).toFixed(2);
-    // NOTE: Typo in HTML: "priceToDispaly" should be "priceToDisplay"
-    document.querySelector('[data-id=priceToDispaly]').textContent = formattedPrice;
+    document.querySelector('[data-id=priceToDisplay]').textContent = formattedPrice;
     document.getElementById('device_price').value = formattedPrice;
     document.getElementById('gadget_cosmetic_condition').value = data.condition;
 }
